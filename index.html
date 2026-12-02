@@ -290,6 +290,16 @@ $('submitBtn').onclick = () => {
 
   if (typeof ym === 'function') { ym(112489964, 'reachGoal', 'заявка_лид'); }
 
+  // Запись заявки в Google Таблицу + уведомление в Telegram (Apps Script), не блокирует открытие чата
+  try {
+    const payload = {
+      name: name, phone: contact, email: '', tariff: 'Бесплатный аудит',
+      comment: 'Компания: ' + (company || '—') + '; целевых лидов в месяц: ' + (leads || '—'),
+      utm: new URLSearchParams(window.location.search).get('utm_source') || 'direct'
+    };
+    fetch('https://script.google.com/macros/s/AKfycbyXDeLUjRA9ylDvfLAlVsHo_bd_3fjsI3ajVMKquShXIXIvplk45xsdrI0_S6-PmKqP/exec', { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(payload) });
+  } catch (err) { console.error('lead backup failed', err); }
+
   window.open('https://t.me/vladlev007?text=' + encodeURIComponent(msg), '_blank');
   location.href = 'thanks.html';
 };
