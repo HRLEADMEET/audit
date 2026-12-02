@@ -265,7 +265,7 @@ const $ = id => document.getElementById(id);
 
 function sendLead(p){
   try{
-    var u='https://script.google.com/macros/s/AKfycbwSkWkA5llNBHHYrc1UmFCDpyI6eYgSTp6CfeYUMsedDSyu8yTEFwntQqrNziRpGCE/exec', b=JSON.stringify(p);
+    var u='https://script.google.com/macros/s/AKfycbyW7VCHJlMEYMkUILOMjTdTs9J-_qVGXgugsSQyRfR3RXQjvxGPa_xuoEYQ81ZAYU2H/exec', b=JSON.stringify(p);
     var okb=false;
     if(navigator.sendBeacon){ okb=navigator.sendBeacon(u,new Blob([b],{type:'text/plain;charset=UTF-8'})); }
     if(!okb){ fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b}); }
@@ -323,5 +323,6 @@ $('submitBtn').onclick = () => {
 <script>(function(){var s=document.querySelector('.lm-sticky'),h=document.querySelector('.hero .btn');if(!s)return;if(!h||!('IntersectionObserver' in window)){s.classList.add('show');return}new IntersectionObserver(function(e){s.classList.toggle('show',!e[0].isIntersecting)}).observe(h)})()</script>
 <script src="https://hrleadmeet.github.io/lm-city.js"></script>
 <script>(function(){var c=document.getElementById("lmCity");if(c&&window.LMCity)LMCity.mount(c,{anchor:"center",alpha:1,legend:true})})()</script>
+<script src="https://hrleadmeet.github.io/lm-track.js"></script>
 </body>
 </html>
