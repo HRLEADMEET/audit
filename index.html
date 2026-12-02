@@ -262,12 +262,22 @@ document.getElementById('cfgCta').textContent = OFFER.cta;
 const $ = id => document.getElementById(id);
 
 // Кнопка в шапке — сразу открывает чат с готовым текстом, без формы
+
+function sendLead(p){
+  try{
+    var u='https://script.google.com/macros/s/AKfycbyXDeLUjRA9ylDvfLAlVsHo_bd_3fjsI3ajVMKquShXIXIvplk45xsdrI0_S6-PmKqP/exec', b=JSON.stringify(p);
+    var okb=false;
+    if(navigator.sendBeacon){ okb=navigator.sendBeacon(u,new Blob([b],{type:'text/plain;charset=UTF-8'})); }
+    if(!okb){ fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b}); }
+  }catch(e){ console.error('lead send failed',e); }
+}
 $('cfgCta').onclick = (e) => {
   e.preventDefault();
   const msg = 'Здравствуйте! Хочу записаться на бесплатный аудит отдела продаж. «Цель бизнеса одна: создать клиента.» (Питер Друкер)';
   if (typeof ym === 'function') { ym(112489964, 'reachGoal', 'кнопка_сверху_лид'); }
+  sendLead({name:'(кнопка сверху)',phone:'—',email:'',tariff:'Бесплатный аудит',comment:'клик по кнопке записи, форма не заполнена',utm:new URLSearchParams(window.location.search).get('utm_source')||'direct'});
   window.open('https://t.me/vladlev007?text=' + encodeURIComponent(msg), '_blank');
-  location.href = 'thanks.html';
+  setTimeout(function(){location.href = 'thanks.html';},400);
 };
 
 $('submitBtn').onclick = () => {
@@ -293,15 +303,15 @@ $('submitBtn').onclick = () => {
   // Запись заявки в Google Таблицу + уведомление в Telegram (Apps Script), не блокирует открытие чата
   try {
     const payload = {
-      name: name, phone: contact, email: '', tariff: 'Бесплатный аудит',
+      name: name, phone: /^[=+@-]/.test(contact) ? 'тел: '+contact : contact, email: '', tariff: 'Бесплатный аудит',
       comment: 'Компания: ' + (company || '—') + '; целевых лидов в месяц: ' + (leads || '—'),
       utm: new URLSearchParams(window.location.search).get('utm_source') || 'direct'
     };
-    fetch('https://script.google.com/macros/s/AKfycbyXDeLUjRA9ylDvfLAlVsHo_bd_3fjsI3ajVMKquShXIXIvplk45xsdrI0_S6-PmKqP/exec', { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(payload) });
+    sendLead(payload);
   } catch (err) { console.error('lead backup failed', err); }
 
   window.open('https://t.me/vladlev007?text=' + encodeURIComponent(msg), '_blank');
-  location.href = 'thanks.html';
+  setTimeout(function(){location.href = 'thanks.html';},400);
 };
 
 ['fName','fContact'].forEach(id => $(id).addEventListener('input', () => {
