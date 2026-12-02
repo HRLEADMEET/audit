@@ -265,7 +265,7 @@ const $ = id => document.getElementById(id);
 
 function sendLead(p){
   try{
-    var u='https://script.google.com/macros/s/AKfycbyXDeLUjRA9ylDvfLAlVsHo_bd_3fjsI3ajVMKquShXIXIvplk45xsdrI0_S6-PmKqP/exec', b=JSON.stringify(p);
+    var u='https://script.google.com/macros/s/AKfycbwSkWkA5llNBHHYrc1UmFCDpyI6eYgSTp6CfeYUMsedDSyu8yTEFwntQqrNziRpGCE/exec', b=JSON.stringify(p);
     var okb=false;
     if(navigator.sendBeacon){ okb=navigator.sendBeacon(u,new Blob([b],{type:'text/plain;charset=UTF-8'})); }
     if(!okb){ fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b}); }
